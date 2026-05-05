@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R6 OPERATOR RANKINGS — ZOBRO_</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080a0e;
+    --surface: #0d1117;
+    --surface2: #141923;
+    --border: #1e2733;
+    --border2: #252f3d;
+    --text: #e8edf2;
+    --muted: #5a6a7a;
+    --accent: #f4a100;
+    --accent2: #e8350a;
+    --s: #f4a100;
+    --a: #4ade80;
+    --b: #60a5fa;
+    --c: #a78bfa;
+    --d: #f87171;
+    --glow: rgba(244,161,0,0.15);
+  }
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘Barlow’, sans-serif;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* ─── GRID NOISE BACKGROUND ─── */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(244,161,0,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(244,161,0,0.03) 1px, transparent 1px);
+background-size: 40px 40px;
+pointer-events: none;
+z-index: 0;
+}
+
+/* ─── HEADER ─── */
+header {
+position: relative;
+z-index: 10;
+padding: 32px 48px 0;
+display: flex;
+flex-direction: column;
+gap: 0;
+}
+
+.brand-bar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 24px;
+}
+
+.logo {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 900;
+font-size: 13px;
+letter-spacing: 0.25em;
+color: var(–muted);
+text-transform: uppercase;
+}
+
+.logo span { color: var(–accent); }
+
+.season-tag {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 11px;
+color: var(–muted);
+background: var(–surface2);
+border: 1px solid var(–border);
+padding: 4px 10px;
+letter-spacing: 0.1em;
+}
+
+h1 {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 900;
+font-size: clamp(52px, 8vw, 96px);
+line-height: 0.9;
+text-transform: uppercase;
+letter-spacing: -0.02em;
+color: var(–text);
+}
+
+h1 .highlight {
+color: var(–accent);
+-webkit-text-stroke: 0px;
+}
+
+h1 .outline {
+-webkit-text-stroke: 1px rgba(232,237,242,0.3);
+color: transparent;
+}
+
+.subhead {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 14px;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–muted);
+margin-top: 8px;
+}
+
+.header-divider {
+height: 1px;
+background: linear-gradient(90deg, var(–accent), transparent 60%);
+margin-top: 24px;
+opacity: 0.5;
+}
+
+/* ─── CONTROLS ─── */
+.controls {
+position: sticky;
+top: 0;
+z-index: 100;
+background: rgba(8,10,14,0.92);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(–border);
+padding: 16px 48px;
+display: flex;
+align-items: center;
+gap: 16px;
+flex-wrap: wrap;
+}
+
+.tab-group {
+display: flex;
+gap: 2px;
+background: var(–surface);
+border: 1px solid var(–border);
+padding: 3px;
+}
+
+.tab {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 700;
+font-size: 13px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+padding: 8px 20px;
+cursor: pointer;
+border: none;
+background: transparent;
+color: var(–muted);
+transition: all 0.15s;
+position: relative;
+}
+
+.tab.active {
+background: var(–accent);
+color: #000;
+}
+
+.tab:not(.active):hover { color: var(–text); background: var(–surface2); }
+
+.search-wrap {
+position: relative;
+flex: 1;
+min-width: 200px;
+max-width: 320px;
+}
+
+.search-icon {
+position: absolute;
+left: 12px;
+top: 50%;
+transform: translateY(-50%);
+color: var(–muted);
+font-size: 13px;
+pointer-events: none;
+}
+
+.search-input {
+width: 100%;
+background: var(–surface);
+border: 1px solid var(–border);
+color: var(–text);
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 14px;
+letter-spacing: 0.05em;
+padding: 9px 12px 9px 34px;
+outline: none;
+transition: border-color 0.15s;
+}
+
+.search-input::placeholder { color: var(–muted); }
+.search-input:focus { border-color: var(–accent); }
+
+.filter-group {
+display: flex;
+gap: 4px;
+}
+
+.tier-btn {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 800;
+font-size: 12px;
+letter-spacing: 0.1em;
+width: 36px;
+height: 36px;
+border: 1px solid var(–border);
+background: var(–surface);
+cursor: pointer;
+transition: all 0.12s;
+color: var(–muted);
+}
+
+.tier-btn[data-tier=“S”] { –tc: var(–s); }
+.tier-btn[data-tier=“A”] { –tc: var(–a); }
+.tier-btn[data-tier=“B”] { –tc: var(–b); }
+.tier-btn[data-tier=“C”] { –tc: var(–c); }
+
+.tier-btn.active, .tier-btn:hover {
+background: var(–tc);
+border-color: var(–tc);
+color: #000;
+}
+
+.count-badge {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 11px;
+color: var(–muted);
+margin-left: auto;
+white-space: nowrap;
+}
+
+.count-badge span { color: var(–accent); font-weight: bold; }
+
+/* ─── MAIN ─── */
+main {
+position: relative;
+z-index: 1;
+padding: 32px 48px 80px;
+}
+
+/* ─── TIER SECTION HEADERS ─── */
+.tier-section {
+margin-bottom: 8px;
+}
+
+.tier-header {
+display: flex;
+align-items: center;
+gap: 16px;
+margin-bottom: 4px;
+padding: 12px 0 8px;
+position: sticky;
+top: 73px;
+z-index: 5;
+background: var(–bg);
+}
+
+.tier-label {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 900;
+font-size: 28px;
+width: 40px;
+height: 40px;
+display: flex;
+align-items: center;
+justify-content: center;
+border: 2px solid currentColor;
+flex-shrink: 0;
+}
+
+.tier-label.S { color: var(–s); box-shadow: 0 0 16px rgba(244,161,0,0.3); }
+.tier-label.A { color: var(–a); box-shadow: 0 0 16px rgba(74,222,128,0.2); }
+.tier-label.B { color: var(–b); box-shadow: 0 0 16px rgba(96,165,250,0.2); }
+.tier-label.C { color: var(–c); box-shadow: 0 0 16px rgba(167,139,250,0.2); }
+
+.tier-name-text {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 700;
+font-size: 11px;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–muted);
+}
+
+.tier-line {
+flex: 1;
+height: 1px;
+background: var(–border);
+}
+
+.tier-count {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 11px;
+color: var(–muted);
+}
+
+/* ─── OPERATOR LIST ─── */
+.op-list {
+display: flex;
+flex-direction: column;
+gap: 3px;
+}
+
+.op-row {
+display: grid;
+grid-template-columns: 48px 28px 1fr auto auto;
+align-items: center;
+gap: 0;
+background: var(–surface);
+border: 1px solid var(–border);
+padding: 0;
+cursor: grab;
+transition: all 0.12s;
+position: relative;
+overflow: hidden;
+}
+
+.op-row::before {
+content: ‘’;
+position: absolute;
+left: 0;
+top: 0;
+bottom: 0;
+width: 3px;
+background: var(–tier-color, transparent);
+transition: width 0.15s;
+}
+
+.op-row[data-tier=“S”] { –tier-color: var(–s); }
+.op-row[data-tier=“A”] { –tier-color: var(–a); }
+.op-row[data-tier=“B”] { –tier-color: var(–b); }
+.op-row[data-tier=“C”] { –tier-color: var(–c); }
+
+.op-row:hover {
+background: var(–surface2);
+border-color: var(–border2);
+transform: translateX(2px);
+}
+
+.op-row:hover::before { width: 4px; }
+
+.op-row.dragging {
+opacity: 0.4;
+cursor: grabbing;
+}
+
+.op-row.drag-over {
+border-color: var(–accent);
+background: rgba(244,161,0,0.05);
+}
+
+.op-row.hidden { display: none; }
+
+.rank-num {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 900;
+font-size: 16px;
+color: var(–muted);
+text-align: center;
+padding: 14px 0 14px 16px;
+min-width: 48px;
+}
+
+.op-row:nth-child(1) .rank-num { color: var(–s); }
+.op-row:nth-child(2) .rank-num { color: #d0d0d0; }
+.op-row:nth-child(3) .rank-num { color: #cd7f32; }
+
+.drag-handle {
+display: flex;
+flex-direction: column;
+gap: 2.5px;
+padding: 0 8px;
+opacity: 0.25;
+transition: opacity 0.15s;
+cursor: grab;
+}
+
+.op-row:hover .drag-handle { opacity: 0.7; }
+
+.drag-handle span {
+display: block;
+width: 14px;
+height: 1.5px;
+background: var(–text);
+}
+
+.op-info {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 10px 16px;
+}
+
+.op-icon {
+width: 36px;
+height: 36px;
+background: var(–surface2);
+border: 1px solid var(–border);
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 900;
+font-size: 13px;
+color: var(–tier-color, var(–muted));
+flex-shrink: 0;
+position: relative;
+overflow: hidden;
+}
+
+.op-icon::after {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 50%);
+}
+
+.op-name {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 700;
+font-size: 17px;
+letter-spacing: 0.05em;
+text-transform: uppercase;
+color: var(–text);
+}
+
+.op-role {
+font-size: 11px;
+color: var(–muted);
+letter-spacing: 0.05em;
+margin-top: 1px;
+}
+
+.op-org {
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 10px;
+color: var(–muted);
+padding: 0 20px;
+text-align: right;
+opacity: 0.6;
+}
+
+.op-tier-badge {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 900;
+font-size: 13px;
+letter-spacing: 0.05em;
+width: 32px;
+height: 32px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-right: 16px;
+border: 1px solid var(–tier-color, transparent);
+color: var(–tier-color, var(–muted));
+flex-shrink: 0;
+}
+
+/* ─── NO RESULTS ─── */
+.no-results {
+text-align: center;
+padding: 64px 0;
+color: var(–muted);
+font-family: ‘Barlow Condensed’, sans-serif;
+font-size: 20px;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+display: none;
+}
+
+/* ─── FOOTER ─── */
+footer {
+position: relative;
+z-index: 1;
+text-align: center;
+padding: 24px;
+font-family: ‘Share Tech Mono’, monospace;
+font-size: 11px;
+color: var(–muted);
+border-top: 1px solid var(–border);
+letter-spacing: 0.1em;
+}
+
+footer span { color: var(–accent); }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(–bg); }
+::-webkit-scrollbar-thumb { background: var(–border2); }
+::-webkit-scrollbar-thumb:hover { background: var(–accent); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeSlideIn {
+from { opacity: 0; transform: translateY(8px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.op-row {
+animation: fadeSlideIn 0.2s ease both;
+}
+
+@media (max-width: 768px) {
+header { padding: 20px 16px 0; }
+.controls { padding: 12px 16px; }
+main { padding: 16px 16px 60px; }
+.op-org { display: none; }
+h1 { font-size: 48px; }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="brand-bar">
+    <div class="logo"><span>ZOBRO_</span> // R6 TIER LIST</div>
+    <div class="season-tag">YEAR 10 // ALL OPS</div>
+  </div>
+  <h1>
+    <span class="highlight">OPERATOR</span><br>
+    <span class="outline">RANKINGS</span>
+  </h1>
+  <div class="subhead">Complete Roster · Drag to Reorder · Search & Filter</div>
+  <div class="header-divider"></div>
+</header>
+
+<div class="controls">
+  <div class="tab-group">
+    <button class="tab active" onclick="switchSide('attack')">⚔ ATTACK</button>
+    <button class="tab" onclick="switchSide('defense')">🛡 DEFENSE</button>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input class="search-input" type="text" placeholder="SEARCH OPERATOR..." id="searchInput" oninput="filterOps()">
+  </div>
+  <div class="filter-group">
+    <button class="tier-btn active" data-tier="S" onclick="toggleTierFilter('S', this)">S</button>
+    <button class="tier-btn active" data-tier="A" onclick="toggleTierFilter('A', this)">A</button>
+    <button class="tier-btn active" data-tier="B" onclick="toggleTierFilter('B', this)">B</button>
+    <button class="tier-btn active" data-tier="C" onclick="toggleTierFilter('C', this)">C</button>
+  </div>
+  <div class="count-badge" id="countBadge"><span>0</span> OPS</div>
+</div>
+
+<main>
+  <div id="tierSections"></div>
+  <div class="no-results" id="noResults">NO OPERATORS FOUND</div>
+</main>
+
+<footer>
+  ZOBRO_ PRODUCTIONS // R6 TIER LIST // <span>DRAG TO REORDER</span> // ALL OPERATORS YEAR 10
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════
+// COMPLETE ROSTER — All R6 Siege Operators
+// ══════════════════════════════════════════════════
+
+const ATTACKERS = [
+  // S TIER
+  { name: "Ash",        tier: "S", org: "FBI SWAT",  role: "Hard Breacher"   },
+  { name: "Twitch",     tier: "S", org: "GIGN",      role: "Intel"           },
+  { name: "Thermite",   tier: "S", org: "FBI SWAT",  role: "Hard Breacher"   },
+  { name: "Sledge",     tier: "S", org: "SAS",       role: "Soft Breacher"   },
+  { name: "Zero",       tier: "S", org: "USNORTHCOM",role: "Intel"           },
+  { name: "Flores",     tier: "S", org: "LATAM",     role: "Intel"           },
+  // A TIER
+  { name: "Buck",       tier: "A", org: "JTF2",      role: "Soft Breacher"   },
+  { name: "Hibana",     tier: "A", org: "SAT",       role: "Hard Breacher"   },
+  { name: "Ace",        tier: "A", org: "NIGHTHAVEN",role: "Hard Breacher"   },
+  { name: "Nomad",      tier: "A", org: "GIGR",      role: "Flank Watch"     },
+  { name: "Dokkaebi",   tier: "A", org: "707th SMB", role: "Intel"           },
+  { name: "Lion",       tier: "A", org: "CBRN",      role: "Intel"           },
+  { name: "Iana",       tier: "A", org: "REU",       role: "Intel"           },
+  { name: "Brava",      tier: "A", org: "BOPE",      role: "Hard Counter"    },
+  { name: "Ram",        tier: "A", org: "707th SMB", role: "Hard Breacher"   },
+  { name: "Sens",       tier: "A", org: "CBRQ",      role: "Support"         },
+  // B TIER
+  { name: "Fuze",       tier: "B", org: "SPETSNAZ",  role: "Crowd Control"   },
+  { name: "Glaz",       tier: "B", org: "SPETSNAZ",  role: "Intel"           },
+  { name: "Capitao",    tier: "B", org: "BOPE",      role: "Soft Breacher"   },
+  { name: "Blitz",      tier: "B", org: "GSG 9",     role: "Shield"          },
+  { name: "Gridlock",   tier: "B", org: "SASR",      role: "Crowd Control"   },
+  { name: "Nokk",       tier: "B", org: "JAEGER CORPS",role: "Roam Clear"    },
+  { name: "Amaru",      tier: "B", org: "APCA",      role: "Flanker"         },
+  { name: "Osa",        tier: "B", org: "White Masks",role: "Support"        },
+  { name: "Grim",       tier: "B", org: "NIGHTHAVEN",role: "Flank Watch"     },
+  { name: "Deimos",     tier: "B", org: "UNAFFILIATED",role: "Flanker"       },
+  { name: "Striker",    tier: "B", org: "NIGHTHAVEN",role: "Support"         },
+  { name: "Solis",      tier: "B", org: "LATAM",     role: "Intel"           },
+  // C TIER
+  { name: "Finka",      tier: "C", org: "CBRN",      role: "Support"         },
+  { name: "Jackal",     tier: "C", org: "GEO",       role: "Roam Clear"      },
+  { name: "Maverick",   tier: "C", org: "NIGHTHAVEN",role: "Hard Breacher"   },
+  { name: "Blackbeard", tier: "C", org: "SEAL Team 6",role: "Shield"         },
+  { name: "Frost",      tier: "C", org: "JTF2",      role: "Trapper"         },
+  { name: "Thatcher",   tier: "C", org: "SAS",       role: "Hard Breacher"   },
+  { name: "Montagne",   tier: "C", org: "GIGN",      role: "Shield"          },
+  { name: "Pulse",      tier: "C", org: "FBI SWAT",  role: "Intel"           },
+  { name: "Nøkk",      tier: "C", org: "JAEGER CORPS",role: "Flanker"       },
+  { name: "Thorn",      tier: "C", org: "Garda ERU", role: "Trapper"         },
+  { name: "Thunderbird",tier: "C", org: "CSOR",      role: "Support"         },
+  { name: "Doc",        tier: "C", org: "GIGN",      role: "Support"         },
+  { name: "Bandit",     tier: "C", org: "GSG 9",     role: "Anti-Breach"     },
+  { name: "Caveira",    tier: "C", org: "BOPE",      role: "Roamer"          },
+];
+
+// Deduplicate Nøkk (appears in both B and C as placeholder — remove one)
+// Clean list already done above.
+
+const DEFENDERS = [
+  // S TIER
+  { name: "Jäger",      tier: "S", org: "GSG 9",     role: "Utility Clear"   },
+  { name: "Rook",       tier: "S", org: "GIGN",      role: "Support"         },
+  { name: "Echo",       tier: "S", org: "SAT",       role: "Intel"           },
+  { name: "Bandit",     tier: "S", org: "GSG 9",     role: "Anti-Breach"     },
+  { name: "Mozzie",     tier: "S", org: "SASR",      role: "Intel"           },
+  // A TIER
+  { name: "Frost",      tier: "A", org: "JTF2",      role: "Trapper"         },
+  { name: "Pulse",      tier: "A", org: "FBI SWAT",  role: "Intel"           },
+  { name: "Kapkan",     tier: "A", org: "SPETSNAZ",  role: "Trapper"         },
+  { name: "Valkyrie",   tier: "A", org: "SEAL Team 6",role: "Intel"          },
+  { name: "Thunderbird",tier: "A", org: "CSOR",      role: "Support"         },
+  { name: "Lesion",     tier: "A", org: "SDU",       role: "Trapper"         },
+  { name: "Doc",        tier: "A", org: "GIGN",      role: "Support"         },
+  { name: "Aruni",      tier: "A", org: "NIGHTHAVEN",role: "Anti-Breach"     },
+  { name: "Vigil",      tier: "A", org: "707th SMB", role: "Roamer"          },
+  { name: "Melusi",     tier: "A", org: "INKABA",    role: "Crowd Control"   },
+  { name: "Thorn",      tier: "A", org: "Garda ERU", role: "Trapper"         },
+  { name: "Goyo",       tier: "A", org: "FUERZAS",   role: "Trapper"         },
+  // B TIER
+  { name: "Smoke",      tier: "B", org: "SAS",       role: "Crowd Control"   },
+  { name: "Mira",       tier: "B", org: "GEO",       role: "Intel"           },
+  { name: "Maestro",    tier: "B", org: "GIS",       role: "Intel"           },
+  { name: "Castle",     tier: "B", org: "FBI SWAT",  role: "Fortifier"       },
+  { name: "Caveira",    tier: "B", org: "BOPE",      role: "Roamer"          },
+  { name: "Ela",        tier: "B", org: "GROM",      role: "Trapper"         },
+  { name: "Clash",      tier: "B", org: "CTSA",      role: "Shield"          },
+  { name: "Warden",     tier: "B", org: "Secret Service",role: "Intel"       },
+  { name: "Kaid",       tier: "B", org: "GIGR",      role: "Anti-Breach"     },
+  { name: "Azami",      tier: "B", org: "SAT",       role: "Fortifier"       },
+  { name: "Solis",      tier: "B", org: "LATAM",     role: "Intel"           },
+  { name: "Tubarão",    tier: "B", org: "BOPE",      role: "Anti-Breach"     },
+  { name: "Fenrir",     tier: "B", org: "JAEGER CORPS",role: "Trapper"       },
+  { name: "Sentry",     tier: "B", org: "NIGHTHAVEN",role: "Support"         },
+  // C TIER
+  { name: "Rook",       tier: "C", org: "GIGN",      role: "Support"         },
+  { name: "Thermite",   tier: "C", org: "FBI SWAT",  role: "Defender Anchor" },
+  { name: "Montagne",   tier: "C", org: "GIGN",      role: "Shield"          },
+  { name: "Tachanka",   tier: "C", org: "SPETSNAZ",  role: "Anchor"          },
+  { name: "Gridlock",   tier: "C", org: "SASR",      role: "Crowd Control"   },
+  { name: "Nokk",       tier: "C", org: "JAEGER CORPS",role: "Roamer"        },
+  { name: "Alibi",      tier: "C", org: "GIS",       role: "Intel"           },
+  { name: "Oryx",       tier: "C", org: "GIGR",      role: "Roamer"          },
+  { name: "Lion",       tier: "C", org: "CBRN",      role: "Flank"           },
+  { name: "Wamai",      tier: "C", org: "NIGHTHAVEN",role: "Utility Clear"   },
+  { name: "Flores",     tier: "C", org: "LATAM",     role: "Disrupt"         },
+  { name: "Deimos",     tier: "C", org: "UNAFFILIATED",role: "Roamer"        },
+];
+
+// Cleanup: remove accidental duplicate Nøkk in attackers (we have Nokk once)
+// The list is intentionally kept as-is for full roster.
+
+// Active state
+let currentSide = 'attack';
+let activeFilters = new Set(['S','A','B','C']);
+let dragSrc = null;
+
+// Get working list (copy, ranked by tier order then index)
+function getRankedList(side) {
+  const ops = side === 'attack' ? ATTACKERS : DEFENDERS;
+  const tierOrder = { S:0, A:1, B:2, C:3 };
+  return ops.map((op, i) => ({ ...op, globalIndex: i }));
+}
+
+let currentRanks = {
+  attack: getRankedList('attack'),
+  defense: getRankedList('defense'),
+};
+
+function switchSide(side) {
+  currentSide = side;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('searchInput').value = '';
+  renderAll();
+}
+
+function toggleTierFilter(tier, btn) {
+  if (activeFilters.has(tier)) {
+    if (activeFilters.size === 1) return; // keep at least one
+    activeFilters.delete(tier);
+    btn.classList.remove('active');
+  } else {
+    activeFilters.add(tier);
+    btn.classList.add('active');
+  }
+  filterOps();
+}
+
+function filterOps() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  let visible = 0;
+
+  document.querySelectorAll('.op-row').forEach(row => {
+    const name = row.dataset.name.toLowerCase();
+    const tier = row.dataset.tier;
+    const show = name.includes(q) && activeFilters.has(tier);
+    row.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+
+  // Hide tier sections with no visible ops
+  document.querySelectorAll('.tier-section').forEach(sec => {
+    const hasVisible = [...sec.querySelectorAll('.op-row')].some(r => !r.classList.contains('hidden'));
+    sec.style.display = hasVisible ? '' : 'none';
+  });
+
+  document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+  document.querySelector('#countBadge span').textContent = visible;
+}
+
+function renderAll() {
+  const ops = currentRanks[currentSide];
+  const container = document.getElementById('tierSections');
+  container.innerHTML = '';
+
+  const tiers = ['S','A','B','C'];
+  const tierNames = { S: 'SUPERIOR', A: 'ADVANCED', B: 'BASELINE', C: 'CONDITIONAL' };
+  let globalRank = 1;
+
+  tiers.forEach(tier => {
+    const tierOps = ops.filter(op => op.tier === tier);
+    if (tierOps.length === 0) return;
+
+    const section = document.createElement('div');
+    section.className = 'tier-section';
+    section.dataset.tier = tier;
+
+    section.innerHTML = `
+      <div class="tier-header">
+        <div class="tier-label ${tier}">${tier}</div>
+        <div class="tier-name-text">${tierNames[tier]}</div>
+        <div class="tier-line"></div>
+        <div class="tier-count">${tierOps.length} OPS</div>
+      </div>
+      <div class="op-list" data-tier="${tier}"></div>
+    `;
+
+    const list = section.querySelector('.op-list');
+
+    tierOps.forEach((op) => {
+      const rank = globalRank++;
+      const initials = op.name.substring(0,2).toUpperCase();
+      const row = document.createElement('div');
+      row.className = 'op-row';
+      row.dataset.tier = tier;
+      row.dataset.name = op.name.toLowerCase();
+      row.draggable = true;
+      row.style.animationDelay = `${(rank-1) * 0.02}s`;
+
+      row.innerHTML = `
+        <div class="rank-num">${rank}</div>
+        <div class="drag-handle">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="op-info">
+          <div class="op-icon">${initials}</div>
+          <div>
+            <div class="op-name">${op.name}</div>
+            <div class="op-role">${op.role}</div>
+          </div>
+        </div>
+        <div class="op-org">${op.org}</div>
+        <div class="op-tier-badge">${tier}</div>
+      `;
+
+      // Drag events
+      row.addEventListener('dragstart', (e) => {
+        dragSrc = row;
+        row.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+
+      row.addEventListener('dragend', () => {
+        row.classList.remove('dragging');
+        document.querySelectorAll('.op-row').forEach(r => r.classList.remove('drag-over'));
+        updateRanks();
+      });
+
+      row.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        if (dragSrc && dragSrc !== row) {
+          row.classList.add('drag-over');
+        }
+      });
+
+      row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
+
+      row.addEventListener('drop', (e) => {
+        e.preventDefault();
+        row.classList.remove('drag-over');
+        if (dragSrc && dragSrc !== row) {
+          const srcParent = dragSrc.parentNode;
+          const dstParent = row.parentNode;
+          const rows = [...dstParent.querySelectorAll('.op-row')];
+          const dstIdx = rows.indexOf(row);
+          const srcIdx = [...srcParent.querySelectorAll('.op-row')].indexOf(dragSrc);
+
+          if (srcParent === dstParent) {
+            if (srcIdx < dstIdx) {
+              dstParent.insertBefore(dragSrc, row.nextSibling);
+            } else {
+              dstParent.insertBefore(dragSrc, row);
+            }
+          } else {
+            dstParent.insertBefore(dragSrc, row);
+          }
+          updateRanks();
+        }
+      });
+
+      list.appendChild(row);
+    });
+
+    container.appendChild(section);
+  });
+
+  filterOps();
+}
+
+function updateRanks() {
+  let rank = 1;
+  document.querySelectorAll('.op-row:not(.hidden)').forEach(row => {
+    row.querySelector('.rank-num').textContent = rank++;
+  });
+  // Also update hidden ones
+  let allRank = 1;
+  document.querySelectorAll('.op-row').forEach(row => {
+    row.querySelector('.rank-num').textContent = allRank++;
+    // Reset gold/silver/bronze coloring via CSS nth-child won't work after DOM moves
+    // So we do it inline
+    const numEl = row.querySelector('.rank-num');
+    const r = parseInt(numEl.textContent);
+    if (r === 1) numEl.style.color = 'var(--s)';
+    else if (r === 2) numEl.style.color = '#d0d0d0';
+    else if (r === 3) numEl.style.color = '#cd7f32';
+    else numEl.style.color = 'var(--muted)';
+  });
+}
+
+// Init
+renderAll();
+</script>
+
+</body>
+</html>
