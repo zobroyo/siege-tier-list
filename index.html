@@ -1,523 +1,153 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#080a0e">
+<meta name="color-scheme" content="dark">
 <title>R6 OPERATOR RANKINGS — ZOBRO_</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23080a0e'/%3E%3Cpath d='M3 4h10M3 8h10M3 12h10' stroke='%23f4a100' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #080a0e;
-    --surface: #0d1117;
-    --surface2: #141923;
-    --border: #1e2733;
-    --border2: #252f3d;
-    --text: #e8edf2;
-    --muted: #5a6a7a;
-    --accent: #f4a100;
-    --accent2: #e8350a;
-    --s: #f4a100;
-    --a: #4ade80;
-    --b: #60a5fa;
-    --c: #a78bfa;
-    --d: #f87171;
-    --glow: rgba(244,161,0,0.15);
-  }
-
-- { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-background: var(–bg);
-color: var(–text);
-font-family: ‘Barlow’, sans-serif;
-min-height: 100vh;
-overflow-x: hidden;
+:root {
+  --bg: #080a0e;
+  --surface: #0d1117;
+  --surface2: #141923;
+  --border: #1e2733;
+  --border2: #252f3d;
+  --text: #e8edf2;
+  --muted: #7f90a2;
+  --accent: #f4a100;
+  --s: #f4a100;
+  --a: #4ade80;
+  --b: #60a5fa;
+  --c: #a78bfa;
+  --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --mono: 'Share Tech Mono', ui-monospace, monospace;
+  --pad-l: max(48px, env(safe-area-inset-left));
+  --pad-r: max(48px, env(safe-area-inset-right));
+  --controls-h: 73px;
 }
-
-/* ─── GRID NOISE BACKGROUND ─── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--text); font-family: 'Barlow', system-ui, sans-serif; min-height: 100vh; min-height: 100dvh; }
 body::before {
-content: ‘’;
-position: fixed;
-inset: 0;
-background-image:
-linear-gradient(rgba(244,161,0,0.03) 1px, transparent 1px),
-linear-gradient(90deg, rgba(244,161,0,0.03) 1px, transparent 1px);
-background-size: 40px 40px;
-pointer-events: none;
-z-index: 0;
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(244,161,0,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244,161,0,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ─── HEADER ─── */
-header {
-position: relative;
-z-index: 10;
-padding: 32px 48px 0;
-display: flex;
-flex-direction: column;
-gap: 0;
-}
+header { position: relative; z-index: 1; padding: max(32px, env(safe-area-inset-top)) var(--pad-r) 0 var(--pad-l); }
+.brand-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.logo { font-family: var(--cond); font-weight: 900; font-size: 13px; letter-spacing: 0.25em; color: var(--muted); text-transform: uppercase; }
+.logo span { color: var(--accent); }
+.season-tag { font-family: var(--mono); font-size: 11px; color: var(--muted); background: var(--surface2); border: 1px solid var(--border); padding: 4px 10px; letter-spacing: 0.1em; }
+h1 { font-family: var(--cond); font-weight: 900; font-size: clamp(48px, 8vw, 96px); line-height: 0.9; text-transform: uppercase; letter-spacing: -0.01em; }
+h1 .highlight { color: var(--accent); }
+h1 .outline { -webkit-text-stroke: 1px rgba(232,237,242,0.45); color: transparent; }
+.subhead { font-family: var(--cond); font-size: 14px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.header-divider { height: 2px; width: 96px; background: var(--accent); margin-top: 24px; }
 
-.brand-bar {
-display: flex;
-align-items: center;
-justify-content: space-between;
-margin-bottom: 24px;
-}
-
-.logo {
-font-family: ‘Barlow Condensed’, sans-serif;
-font-weight: 900;
-font-size: 13px;
-letter-spacing: 0.25em;
-color: var(–muted);
-text-transform: uppercase;
-}
-
-.logo span { color: var(–accent); }
-
-.season-tag {
-font-family: ‘Share Tech Mono’, monospace;
-font-size: 11px;
-color: var(–muted);
-background: var(–surface2);
-border: 1px solid var(–border);
-padding: 4px 10px;
-letter-spacing: 0.1em;
-}
-
-h1 {
-font-family: ‘Barlow Condensed’, sans-serif;
-font-weight: 900;
-font-size: clamp(52px, 8vw, 96px);
-line-height: 0.9;
-text-transform: uppercase;
-letter-spacing: -0.02em;
-color: var(–text);
-}
-
-h1 .highlight {
-color: var(–accent);
--webkit-text-stroke: 0px;
-}
-
-h1 .outline {
--webkit-text-stroke: 1px rgba(232,237,242,0.3);
-color: transparent;
-}
-
-.subhead {
-font-family: ‘Barlow Condensed’, sans-serif;
-font-size: 14px;
-letter-spacing: 0.3em;
-text-transform: uppercase;
-color: var(–muted);
-margin-top: 8px;
-}
-
-.header-divider {
-height: 1px;
-background: linear-gradient(90deg, var(–accent), transparent 60%);
-margin-top: 24px;
-opacity: 0.5;
-}
-
-/* ─── CONTROLS ─── */
 .controls {
-position: sticky;
-top: 0;
-z-index: 100;
-background: rgba(8,10,14,0.92);
-backdrop-filter: blur(12px);
-border-bottom: 1px solid var(–border);
-padding: 16px 48px;
-display: flex;
-align-items: center;
-gap: 16px;
-flex-wrap: wrap;
+  position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border);
+  padding: max(16px, env(safe-area-inset-top)) var(--pad-r) 16px var(--pad-l);
+  display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap;
 }
+.tab-group { display: flex; gap: 2px; background: var(--surface); border: 1px solid var(--border); padding: 3px; }
+.tab { font-family: var(--cond); font-weight: 700; font-size: 14px; letter-spacing: 0.15em; text-transform: uppercase; min-height: 36px; padding: 0 20px; cursor: pointer; border: none; background: transparent; color: var(--muted); }
+.tab.active { background: var(--accent); color: #000; }
+.search-wrap { position: relative; flex: 1; min-width: 140px; max-width: 320px; }
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 16px; pointer-events: none; }
+.search-input { width: 100%; height: 44px; background: var(--surface); border: 1px solid var(--border); border-radius: 0; -webkit-appearance: none; appearance: none; color: var(--text); font-family: var(--cond); font-size: 16px; letter-spacing: 0.05em; padding: 0 12px 0 34px; }
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus { border-color: var(--accent); }
+.filter-group { display: flex; gap: 4px; }
+.tier-btn { font-family: var(--cond); font-weight: 800; font-size: 15px; width: 40px; height: 44px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; color: var(--muted); }
+.tier-btn[data-tier="S"] { --tc: var(--s); }
+.tier-btn[data-tier="A"] { --tc: var(--a); }
+.tier-btn[data-tier="B"] { --tc: var(--b); }
+.tier-btn[data-tier="C"] { --tc: var(--c); }
+.tier-btn.active { background: var(--tc); border-color: var(--tc); color: #000; }
+.meta { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.count-badge { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.count-badge span { color: var(--accent); }
+.reset-btn { font-family: var(--cond); font-weight: 700; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; background: none; border: 1px solid var(--border2); color: var(--muted); min-height: 36px; padding: 0 12px; cursor: pointer; }
+.reset-btn:disabled { opacity: 0.35; cursor: default; }
 
-.tab-group {
-display: flex;
-gap: 2px;
-background: var(–surface);
-border: 1px solid var(–border);
-padding: 3px;
-}
+main { position: relative; z-index: 1; padding: 24px var(--pad-r) 80px var(--pad-l); max-width: 1100px; }
+.tier-section { margin-bottom: 8px; }
+.tier-header { display: flex; align-items: center; gap: 16px; margin-bottom: 4px; padding: 12px 0 8px; position: sticky; top: var(--controls-h); z-index: 5; background: var(--bg); }
+.tier-label { font-family: var(--cond); font-weight: 900; font-size: 26px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--tier-color); color: #000; flex-shrink: 0; }
+[data-tier="S"] { --tier-color: var(--s); }
+[data-tier="A"] { --tier-color: var(--a); }
+[data-tier="B"] { --tier-color: var(--b); }
+[data-tier="C"] { --tier-color: var(--c); }
+.tier-name-text { font-family: var(--cond); font-weight: 700; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+.tier-line { flex: 1; height: 1px; background: var(--border); }
+.tier-count { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 
-.tab {
-font-family: ‘Barlow Condensed’, sans-serif;
-font-weight: 700;
-font-size: 13px;
-letter-spacing: 0.15em;
-text-transform: uppercase;
-padding: 8px 20px;
-cursor: pointer;
-border: none;
-background: transparent;
-color: var(–muted);
-transition: all 0.15s;
-position: relative;
-}
-
-.tab.active {
-background: var(–accent);
-color: #000;
-}
-
-.tab:not(.active):hover { color: var(–text); background: var(–surface2); }
-
-.search-wrap {
-position: relative;
-flex: 1;
-min-width: 200px;
-max-width: 320px;
-}
-
-.search-icon {
-position: absolute;
-left: 12px;
-top: 50%;
-transform: translateY(-50%);
-color: var(–muted);
-font-size: 13px;
-pointer-events: none;
-}
-
-.search-input {
-width: 100%;
-background: var(–surface);
-border: 1px solid var(–border);
-color: var(–text);
-font-family: ‘Barlow Condensed’, sans-serif;
-font-size: 14px;
-letter-spacing: 0.05em;
-padding: 9px 12px 9px 34px;
-outline: none;
-transition: border-color 0.15s;
-}
-
-.search-input::placeholder { color: var(–muted); }
-.search-input:focus { border-color: var(–accent); }
-
-.filter-group {
-display: flex;
-gap: 4px;
-}
-
-.tier-btn {
-font-family: ‘Barlow Condensed’, sans-serif;
-font-weight: 800;
-font-size: 12px;
-letter-spacing: 0.1em;
-width: 36px;
-height: 36px;
-border: 1px solid var(–border);
-background: var(–surface);
-cursor: pointer;
-transition: all 0.12s;
-color: var(–muted);
-}
-
-.tier-btn[data-tier=“S”] { –tc: var(–s); }
-.tier-btn[data-tier=“A”] { –tc: var(–a); }
-.tier-btn[data-tier=“B”] { –tc: var(–b); }
-.tier-btn[data-tier=“C”] { –tc: var(–c); }
-
-.tier-btn.active, .tier-btn:hover {
-background: var(–tc);
-border-color: var(–tc);
-color: #000;
-}
-
-.count-badge {
-font-family: ‘Share Tech Mono’, monospace;
-font-size: 11px;
-color: var(–muted);
-margin-left: auto;
-white-space: nowrap;
-}
-
-.count-badge span { color: var(–accent); font-weight: bold; }
-
-/* ─── MAIN ─── */
-main {
-position: relative;
-z-index: 1;
-padding: 32px 48px 80px;
-}
-
-/* ─── TIER SECTION HEADERS ─── */
-.tier-section {
-margin-bottom: 8px;
-}
-
-.tier-header {
-display: flex;
-align-items: center;
-gap: 16px;
-margin-bottom: 4px;
-padding: 12px 0 8px;
-position: sticky;
-top: 73px;
-z-index: 5;
-background: var(–bg);
-}
-
-.tier-label {
-font-family: ‘Barlow Condensed’, sans-serif;
-font-weight: 900;
-font-size: 28px;
-width: 40px;
-height: 40px;
-display: flex;
-align-items: center;
-justify-content: center;
-border: 2px solid currentColor;
-flex-shrink: 0;
-}
-
-.tier-label.S { color: var(–s); box-shadow: 0 0 16px rgba(244,161,0,0.3); }
-.tier-label.A { color: var(–a); box-shadow: 0 0 16px rgba(74,222,128,0.2); }
-.tier-label.B { color: var(–b); box-shadow: 0 0 16px rgba(96,165,250,0.2); }
-.tier-label.C { color: var(–c); box-shadow: 0 0 16px rgba(167,139,250,0.2); }
-
-.tier-name-text {
-font-family: ‘Barlow Condensed’, sans-serif;
-font-weight: 700;
-font-size: 11px;
-letter-spacing: 0.3em;
-text-transform: uppercase;
-color: var(–muted);
-}
-
-.tier-line {
-flex: 1;
-height: 1px;
-background: var(–border);
-}
-
-.tier-count {
-font-family: ‘Share Tech Mono’, monospace;
-font-size: 11px;
-color: var(–muted);
-}
-
-/* ─── OPERATOR LIST ─── */
-.op-list {
-display: flex;
-flex-direction: column;
-gap: 3px;
-}
-
-.op-row {
-display: grid;
-grid-template-columns: 48px 28px 1fr auto auto;
-align-items: center;
-gap: 0;
-background: var(–surface);
-border: 1px solid var(–border);
-padding: 0;
-cursor: grab;
-transition: all 0.12s;
-position: relative;
-overflow: hidden;
-}
-
-.op-row::before {
-content: ‘’;
-position: absolute;
-left: 0;
-top: 0;
-bottom: 0;
-width: 3px;
-background: var(–tier-color, transparent);
-transition: width 0.15s;
-}
-
-.op-row[data-tier=“S”] { –tier-color: var(–s); }
-.op-row[data-tier=“A”] { –tier-color: var(–a); }
-.op-row[data-tier=“B”] { –tier-color: var(–b); }
-.op-row[data-tier=“C”] { –tier-color: var(–c); }
-
-.op-row:hover {
-background: var(–surface2);
-border-color: var(–border2);
-transform: translateX(2px);
-}
-
-.op-row:hover::before { width: 4px; }
-
-.op-row.dragging {
-opacity: 0.4;
-cursor: grabbing;
-}
-
-.op-row.drag-over {
-border-color: var(–accent);
-background: rgba(244,161,0,0.05);
-}
-
+.op-list { display: flex; flex-direction: column; gap: 3px; }
+.op-list:empty { min-height: 52px; border: 1px dashed var(--border2); }
+.op-list.drop-into { border: 1px dashed var(--accent); background: rgba(244,161,0,0.08); }
+.op-row { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--tier-color); cursor: grab; position: relative; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .op-row.hidden { display: none; }
+.op-row.dragging { opacity: 0.35; }
+.op-row.drop-before::after, .op-row.drop-after::after { content: ''; position: absolute; left: -3px; right: -1px; height: 3px; background: var(--accent); }
+.op-row.drop-before::after { top: -4px; }
+.op-row.drop-after::after { bottom: -4px; }
+.rank-num { font-family: var(--cond); font-weight: 900; font-size: 17px; color: var(--muted); text-align: center; width: 44px; flex-shrink: 0; }
+.rank-num.r1 { color: var(--s); }
+.rank-num.r2 { color: #d0d0d0; }
+.rank-num.r3 { color: #cd7f32; }
+.drag-handle { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; width: 44px; align-self: stretch; min-height: 56px; flex-shrink: 0; background: none; border: none; cursor: grab; touch-action: none; }
+.drag-handle span { display: block; width: 16px; height: 2px; background: var(--muted); }
+.op-info { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 4px; flex: 1; min-width: 0; }
+.op-info > div:last-child { min-width: 0; }
+.op-icon { width: 36px; height: 36px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: var(--cond); font-weight: 900; font-size: 14px; color: var(--tier-color); flex-shrink: 0; }
+.op-name { font-family: var(--cond); font-weight: 700; font-size: 18px; letter-spacing: 0.05em; text-transform: uppercase; overflow-wrap: anywhere; }
+.op-role { font-size: 12px; color: var(--muted); letter-spacing: 0.03em; }
+.op-org { font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 0 20px; text-align: right; }
+.op-tier-badge { font-family: var(--cond); font-weight: 900; font-size: 14px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; margin-right: 12px; border: 1px solid var(--tier-color); color: var(--tier-color); flex-shrink: 0; }
+.ghost { position: fixed; z-index: 200; left: 0; top: 0; pointer-events: none; font-family: var(--cond); font-weight: 800; font-size: 18px; letter-spacing: 0.05em; text-transform: uppercase; background: var(--accent); color: #000; padding: 8px 14px; white-space: nowrap; }
+body.sorting { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+body.sorting .op-row { cursor: grabbing; }
 
-.rank-num {
-font-family: ‘Barlow Condensed’, sans-serif;
-font-weight: 900;
-font-size: 16px;
-color: var(–muted);
-text-align: center;
-padding: 14px 0 14px 16px;
-min-width: 48px;
+@media (hover: hover) {
+  .tab:not(.active):hover { color: var(--text); background: var(--surface2); }
+  .tier-btn:hover { border-color: var(--tc); }
+  .reset-btn:not(:disabled):hover { color: var(--accent); border-color: var(--accent); }
+  .op-row:hover { background: var(--surface2); }
 }
-
-.op-row:nth-child(1) .rank-num { color: var(–s); }
-.op-row:nth-child(2) .rank-num { color: #d0d0d0; }
-.op-row:nth-child(3) .rank-num { color: #cd7f32; }
-
-.drag-handle {
-display: flex;
-flex-direction: column;
-gap: 2.5px;
-padding: 0 8px;
-opacity: 0.25;
-transition: opacity 0.15s;
-cursor: grab;
-}
-
-.op-row:hover .drag-handle { opacity: 0.7; }
-
-.drag-handle span {
-display: block;
-width: 14px;
-height: 1.5px;
-background: var(–text);
-}
-
-.op-info {
-display: flex;
-align-items: center;
-gap: 12px;
-padding: 10px 16px;
-}
-
-.op-icon {
-width: 36px;
-height: 36px;
-background: var(–surface2);
-border: 1px solid var(–border);
-display: flex;
-align-items: center;
-justify-content: center;
-font-family: ‘Barlow Condensed’, sans-serif;
-font-weight: 900;
-font-size: 13px;
-color: var(–tier-color, var(–muted));
-flex-shrink: 0;
-position: relative;
-overflow: hidden;
-}
-
-.op-icon::after {
-content: ‘’;
-position: absolute;
-inset: 0;
-background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 50%);
-}
-
-.op-name {
-font-family: ‘Barlow Condensed’, sans-serif;
-font-weight: 700;
-font-size: 17px;
-letter-spacing: 0.05em;
-text-transform: uppercase;
-color: var(–text);
-}
-
-.op-role {
-font-size: 11px;
-color: var(–muted);
-letter-spacing: 0.05em;
-margin-top: 1px;
-}
-
-.op-org {
-font-family: ‘Share Tech Mono’, monospace;
-font-size: 10px;
-color: var(–muted);
-padding: 0 20px;
-text-align: right;
-opacity: 0.6;
-}
-
-.op-tier-badge {
-font-family: ‘Barlow Condensed’, sans-serif;
-font-weight: 900;
-font-size: 13px;
-letter-spacing: 0.05em;
-width: 32px;
-height: 32px;
-display: flex;
-align-items: center;
-justify-content: center;
-margin-right: 16px;
-border: 1px solid var(–tier-color, transparent);
-color: var(–tier-color, var(–muted));
-flex-shrink: 0;
-}
-
-/* ─── NO RESULTS ─── */
-.no-results {
-text-align: center;
-padding: 64px 0;
-color: var(–muted);
-font-family: ‘Barlow Condensed’, sans-serif;
-font-size: 20px;
-letter-spacing: 0.1em;
-text-transform: uppercase;
-display: none;
-}
-
-/* ─── FOOTER ─── */
-footer {
-position: relative;
-z-index: 1;
-text-align: center;
-padding: 24px;
-font-family: ‘Share Tech Mono’, monospace;
-font-size: 11px;
-color: var(–muted);
-border-top: 1px solid var(–border);
-letter-spacing: 0.1em;
-}
-
-footer span { color: var(–accent); }
-
-/* ─── SCROLLBAR ─── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(–bg); }
-::-webkit-scrollbar-thumb { background: var(–border2); }
-::-webkit-scrollbar-thumb:hover { background: var(–accent); }
-
-/* ─── ANIMATIONS ─── */
-@keyframes fadeSlideIn {
-from { opacity: 0; transform: translateY(8px); }
-to { opacity: 1; transform: translateY(0); }
-}
-
-.op-row {
-animation: fadeSlideIn 0.2s ease both;
-}
+.no-results { text-align: center; padding: 64px 0; color: var(--muted); font-family: var(--cond); font-size: 20px; letter-spacing: 0.1em; text-transform: uppercase; display: none; }
+footer { position: relative; z-index: 1; text-align: center; padding: 24px 16px max(24px, env(safe-area-inset-bottom)); font-family: var(--mono); font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); letter-spacing: 0.1em; line-height: 1.8; }
+footer span { color: var(--accent); }
 
 @media (max-width: 768px) {
-header { padding: 20px 16px 0; }
-.controls { padding: 12px 16px; }
-main { padding: 16px 16px 60px; }
-.op-org { display: none; }
-h1 { font-size: 48px; }
+  :root { --pad-l: max(12px, env(safe-area-inset-left)); --pad-r: max(12px, env(safe-area-inset-right)); }
+  header { padding-top: max(20px, env(safe-area-inset-top)); }
+  .subhead { font-size: 12px; letter-spacing: 0.18em; }
+  .controls { padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 10px; gap: 8px; }
+  .tab-group { order: 1; flex: 1 0 100%; }
+  .tab { flex: 1; }
+  .search-wrap { order: 2; min-width: 0; max-width: none; flex-basis: 120px; }
+  .filter-group { order: 3; }
+  .tier-btn { width: 36px; }
+  .meta { order: 4; flex: 1 0 100%; justify-content: space-between; margin: 0; }
+  main { padding-top: 12px; padding-bottom: 60px; }
+  .op-org { display: none; }
+  .rank-num { width: 34px; }
+}
+@media (max-height: 500px) {
+  .controls { position: static; }
+  .tier-header { top: 0; }
 }
 </style>
-
 </head>
 <body>
 
@@ -530,26 +160,29 @@ h1 { font-size: 48px; }
     <span class="highlight">OPERATOR</span><br>
     <span class="outline">RANKINGS</span>
   </h1>
-  <div class="subhead">Complete Roster · Drag to Reorder · Search & Filter</div>
+  <div class="subhead">Complete Roster · Drag to Reorder · Search &amp; Filter</div>
   <div class="header-divider"></div>
 </header>
 
-<div class="controls">
+<div class="controls" id="controls">
   <div class="tab-group">
-    <button class="tab active" onclick="switchSide('attack')">⚔ ATTACK</button>
-    <button class="tab" onclick="switchSide('defense')">🛡 DEFENSE</button>
+    <button class="tab active" type="button" data-side="attack" aria-pressed="true">ATTACK</button>
+    <button class="tab" type="button" data-side="defense" aria-pressed="false">DEFENSE</button>
   </div>
   <div class="search-wrap">
-    <span class="search-icon">⌕</span>
-    <input class="search-input" type="text" placeholder="SEARCH OPERATOR..." id="searchInput" oninput="filterOps()">
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input class="search-input" type="search" placeholder="SEARCH OPERATOR..." id="searchInput" aria-label="Search operator" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
   </div>
   <div class="filter-group">
-    <button class="tier-btn active" data-tier="S" onclick="toggleTierFilter('S', this)">S</button>
-    <button class="tier-btn active" data-tier="A" onclick="toggleTierFilter('A', this)">A</button>
-    <button class="tier-btn active" data-tier="B" onclick="toggleTierFilter('B', this)">B</button>
-    <button class="tier-btn active" data-tier="C" onclick="toggleTierFilter('C', this)">C</button>
+    <button class="tier-btn active" type="button" data-tier="S" aria-pressed="true">S</button>
+    <button class="tier-btn active" type="button" data-tier="A" aria-pressed="true">A</button>
+    <button class="tier-btn active" type="button" data-tier="B" aria-pressed="true">B</button>
+    <button class="tier-btn active" type="button" data-tier="C" aria-pressed="true">C</button>
   </div>
-  <div class="count-badge" id="countBadge"><span>0</span> OPS</div>
+  <div class="meta">
+    <div class="count-badge" id="countBadge" aria-live="polite"><span>0</span> OPS</div>
+    <button class="reset-btn" type="button" id="resetBtn">Reset order</button>
+  </div>
 </div>
 
 <main>
@@ -672,192 +305,284 @@ const DEFENDERS = [
 // The list is intentionally kept as-is for full roster.
 
 // Active state
+const STORE = 'r6-tier-order-v1';
+const TIERS = ['S','A','B','C'];
+const TIER_NAMES = { S: 'SUPERIOR', A: 'ADVANCED', B: 'BASELINE', C: 'CONDITIONAL' };
+const SOURCE = { attack: ATTACKERS, defense: DEFENDERS };
 let currentSide = 'attack';
-let activeFilters = new Set(['S','A','B','C']);
-let dragSrc = null;
+const activeFilters = new Set(TIERS);
 
-// Get working list (copy, ranked by tier order then index)
-function getRankedList(side) {
-  const ops = side === 'attack' ? ATTACKERS : DEFENDERS;
-  const tierOrder = { S:0, A:1, B:2, C:3 };
-  return ops.map((op, i) => ({ ...op, globalIndex: i }));
+// A name can appear twice on one side, so the key carries the occurrence number
+function baseList(side) {
+  const seen = {};
+  return SOURCE[side].map(op => {
+    seen[op.name] = (seen[op.name] || 0) + 1;
+    return { ...op, key: op.name + '#' + seen[op.name] };
+  });
 }
 
-let currentRanks = {
-  attack: getRankedList('attack'),
-  defense: getRankedList('defense'),
-};
-
-function switchSide(side) {
-  currentSide = side;
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  event.target.classList.add('active');
-  document.getElementById('searchInput').value = '';
-  renderAll();
+function readStore() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
 }
 
-function toggleTierFilter(tier, btn) {
-  if (activeFilters.has(tier)) {
-    if (activeFilters.size === 1) return; // keep at least one
-    activeFilters.delete(tier);
-    btn.classList.remove('active');
-  } else {
-    activeFilters.add(tier);
-    btn.classList.add('active');
-  }
+function loadList(side) {
+  const base = baseList(side);
+  const saved = readStore()[side];
+  if (!Array.isArray(saved)) return base;
+  const left = new Map(base.map(op => [op.key, op]));
+  const out = [];
+  saved.forEach(entry => {
+    const op = Array.isArray(entry) && left.get(entry[0]);
+    if (!op || !TIERS.includes(entry[1])) return;
+    left.delete(entry[0]);
+    out.push({ ...op, tier: entry[1] });
+  });
+  return out.concat([...left.values()]); // operators added to the roster later
+}
+
+const lists = { attack: loadList('attack'), defense: loadList('defense') };
+
+function save() {
+  try {
+    const data = readStore();
+    data[currentSide] = lists[currentSide].map(op => [op.key, op.tier]);
+    localStorage.setItem(STORE, JSON.stringify(data));
+  } catch (e) { /* private mode: order lasts until reload */ }
+}
+
+const $ = id => document.getElementById(id);
+const container = $('tierSections');
+const search = $('searchInput');
+const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/gi, 'o').toLowerCase();
+
+function renderAll() {
+  container.innerHTML = '';
+  let rank = 1;
+  TIERS.forEach(tier => {
+    const ops = lists[currentSide].filter(op => op.tier === tier);
+    const section = document.createElement('div');
+    section.className = 'tier-section';
+    section.dataset.tier = tier;
+    section.innerHTML =
+      '<div class="tier-header"><div class="tier-label">' + tier + '</div>' +
+      '<div class="tier-name-text">' + TIER_NAMES[tier] + '</div><div class="tier-line"></div>' +
+      '<div class="tier-count">' + ops.length + ' OPS</div></div><div class="op-list" data-tier="' + tier + '"></div>';
+    const list = section.querySelector('.op-list');
+    ops.forEach(op => {
+      const n = rank++;
+      const row = document.createElement('div');
+      row.className = 'op-row';
+      row.dataset.tier = tier;
+      row.dataset.key = op.key;
+      row.dataset.name = fold(op.name);
+      row.innerHTML =
+        '<div class="rank-num' + (n <= 3 ? ' r' + n : '') + '">' + n + '</div>' +
+        '<button type="button" class="drag-handle" aria-label="Move ' + op.name + ' (drag, or use arrow keys)"><span></span><span></span><span></span></button>' +
+        '<div class="op-info"><div class="op-icon" aria-hidden="true">' + op.name.substring(0,2).toUpperCase() + '</div>' +
+        '<div><div class="op-name">' + op.name + '</div><div class="op-role">' + op.role + '</div></div></div>' +
+        '<div class="op-org">' + op.org + '</div><div class="op-tier-badge">' + tier + '</div>';
+      list.appendChild(row);
+    });
+    container.appendChild(section);
+  });
+  $('resetBtn').disabled = JSON.stringify(lists[currentSide].map(o => [o.key, o.tier])) ===
+    JSON.stringify(TIERS.flatMap(t => baseList(currentSide).filter(o => o.tier === t).map(o => [o.key, o.tier])));
   filterOps();
 }
 
 function filterOps() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
+  const q = fold(search.value.trim());
   let visible = 0;
-
-  document.querySelectorAll('.op-row').forEach(row => {
-    const name = row.dataset.name.toLowerCase();
-    const tier = row.dataset.tier;
-    const show = name.includes(q) && activeFilters.has(tier);
-    row.classList.toggle('hidden', !show);
-    if (show) visible++;
+  container.querySelectorAll('.tier-section').forEach(sec => {
+    const rows = [...sec.querySelectorAll('.op-row')];
+    let shown = 0;
+    rows.forEach(row => {
+      const show = row.dataset.name.includes(q) && activeFilters.has(row.dataset.tier);
+      row.classList.toggle('hidden', !show);
+      if (show) shown++;
+    });
+    visible += shown;
+    // an emptied tier stays on screen so something can be dragged back into it
+    const emptyTarget = !rows.length && !q && activeFilters.has(sec.dataset.tier);
+    sec.style.display = shown || emptyTarget ? '' : 'none';
   });
-
-  // Hide tier sections with no visible ops
-  document.querySelectorAll('.tier-section').forEach(sec => {
-    const hasVisible = [...sec.querySelectorAll('.op-row')].some(r => !r.classList.contains('hidden'));
-    sec.style.display = hasVisible ? '' : 'none';
-  });
-
-  document.getElementById('noResults').style.display = visible === 0 ? 'block' : 'none';
+  $('noResults').style.display = visible === 0 ? 'block' : 'none';
   document.querySelector('#countBadge span').textContent = visible;
 }
 
-function renderAll() {
-  const ops = currentRanks[currentSide];
-  const container = document.getElementById('tierSections');
-  container.innerHTML = '';
+// Move one operator into a tier, before another one (null = end of that tier)
+function moveOp(key, tier, beforeKey) {
+  const list = lists[currentSide];
+  if (key === beforeKey) return;
+  const op = list.splice(list.findIndex(o => o.key === key), 1)[0];
+  op.tier = tier;
+  const at = beforeKey === null ? list.length : list.findIndex(o => o.key === beforeKey);
+  list.splice(at, 0, op);
+  lists[currentSide] = TIERS.flatMap(t => list.filter(o => o.tier === t));
+  save();
+  renderAll();
+}
 
-  const tiers = ['S','A','B','C'];
-  const tierNames = { S: 'SUPERIOR', A: 'ADVANCED', B: 'BASELINE', C: 'CONDITIONAL' };
-  let globalRank = 1;
+// ── Drag with pointer events (mouse, touch and pen) ──
+let drag = null;
 
-  tiers.forEach(tier => {
-    const tierOps = ops.filter(op => op.tier === tier);
-    if (tierOps.length === 0) return;
+function clearMarks() {
+  container.querySelectorAll('.drop-before, .drop-after, .drop-into').forEach(el => el.classList.remove('drop-before', 'drop-after', 'drop-into'));
+}
 
-    const section = document.createElement('div');
-    section.className = 'tier-section';
-    section.dataset.tier = tier;
+function updateDrop() {
+  clearMarks();
+  drag.target = null;
+  const el = document.elementFromPoint(drag.x, drag.y);
+  if (!el) return;
+  const row = el.closest('.op-row');
+  if (row) {
+    if (row === drag.row) return;
+    const r = row.getBoundingClientRect();
+    const after = drag.y > r.top + r.height / 2;
+    row.classList.add(after ? 'drop-after' : 'drop-before');
+    let before = after ? row.nextElementSibling : row;
+    if (before === drag.row) before = before.nextElementSibling;
+    drag.target = { tier: row.dataset.tier, before: before ? before.dataset.key : null };
+    return;
+  }
+  const sec = el.closest('.tier-section');
+  if (!sec) return;
+  const list = sec.querySelector('.op-list');
+  const onHeader = !!el.closest('.tier-header');
+  const first = list.querySelector('.op-row:not(.dragging)');
+  if (!onHeader && list.children.length) return; // gap between rows
+  list.classList.add('drop-into');
+  drag.target = { tier: sec.dataset.tier, before: onHeader && first ? first.dataset.key : null };
+}
 
-    section.innerHTML = `
-      <div class="tier-header">
-        <div class="tier-label ${tier}">${tier}</div>
-        <div class="tier-name-text">${tierNames[tier]}</div>
-        <div class="tier-line"></div>
-        <div class="tier-count">${tierOps.length} OPS</div>
-      </div>
-      <div class="op-list" data-tier="${tier}"></div>
-    `;
+function autoScroll() {
+  if (!drag || !drag.active) return;
+  const top = Math.max(0, $('controls').getBoundingClientRect().bottom) + 60;
+  const bottom = window.innerHeight - 70;
+  const speed = drag.y < top ? -Math.min(18, (top - drag.y) / 4) : drag.y > bottom ? Math.min(18, (drag.y - bottom) / 4) : 0;
+  if (speed) { window.scrollBy(0, speed); updateDrop(); }
+  drag.frame = requestAnimationFrame(autoScroll);
+}
 
-    const list = section.querySelector('.op-list');
+function startDrag() {
+  drag.active = true;
+  drag.row.classList.add('dragging');
+  document.body.classList.add('sorting');
+  drag.ghost = document.createElement('div');
+  drag.ghost.className = 'ghost';
+  drag.ghost.textContent = drag.row.querySelector('.op-name').textContent;
+  document.body.appendChild(drag.ghost);
+  drag.frame = requestAnimationFrame(autoScroll);
+}
 
-    tierOps.forEach((op) => {
-      const rank = globalRank++;
-      const initials = op.name.substring(0,2).toUpperCase();
-      const row = document.createElement('div');
-      row.className = 'op-row';
-      row.dataset.tier = tier;
-      row.dataset.name = op.name.toLowerCase();
-      row.draggable = true;
-      row.style.animationDelay = `${(rank-1) * 0.02}s`;
+function endDrag(commit) {
+  if (!drag) return;
+  const d = drag;
+  drag = null;
+  if (!d.active) return;
+  cancelAnimationFrame(d.frame);
+  clearMarks();
+  d.ghost.remove();
+  d.row.classList.remove('dragging');
+  document.body.classList.remove('sorting');
+  if (commit && d.target) moveOp(d.row.dataset.key, d.target.tier, d.target.before);
+}
 
-      row.innerHTML = `
-        <div class="rank-num">${rank}</div>
-        <div class="drag-handle">
-          <span></span><span></span><span></span>
-        </div>
-        <div class="op-info">
-          <div class="op-icon">${initials}</div>
-          <div>
-            <div class="op-name">${op.name}</div>
-            <div class="op-role">${op.role}</div>
-          </div>
-        </div>
-        <div class="op-org">${op.org}</div>
-        <div class="op-tier-badge">${tier}</div>
-      `;
+container.addEventListener('pointerdown', e => {
+  if (drag || e.button !== 0 || !e.isPrimary) return;
+  const row = e.target.closest('.op-row');
+  if (!row) return;
+  // fingers drag by the handle only, so the rest of the row still scrolls the page
+  if (e.pointerType !== 'mouse' && !e.target.closest('.drag-handle')) return;
+  if (e.pointerType === 'mouse') e.preventDefault();
+  drag = { row, id: e.pointerId, sx: e.clientX, sy: e.clientY, x: e.clientX, y: e.clientY, active: false, target: null };
+});
+window.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  drag.x = e.clientX;
+  drag.y = e.clientY;
+  if (!drag.active) {
+    if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return;
+    startDrag();
+  }
+  const gw = drag.ghost.offsetWidth;
+  const gx = Math.max(4, Math.min(e.clientX + 14, window.innerWidth - gw - 4));
+  drag.ghost.style.transform = 'translate(' + gx + 'px,' + Math.max(4, e.clientY - 48) + 'px)';
+  updateDrop();
+});
+window.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) endDrag(true); });
+window.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) endDrag(false); });
+container.addEventListener('contextmenu', e => { if (e.target.closest('.drag-handle')) e.preventDefault(); });
 
-      // Drag events
-      row.addEventListener('dragstart', (e) => {
-        dragSrc = row;
-        row.classList.add('dragging');
-        e.dataTransfer.effectAllowed = 'move';
-      });
+container.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+  const handle = e.target.closest('.drag-handle');
+  if (!handle) return;
+  e.preventDefault();
+  const row = handle.closest('.op-row');
+  const key = row.dataset.key;
+  const tier = row.dataset.tier;
+  const i = TIERS.indexOf(tier);
+  if (e.key === 'ArrowUp') {
+    if (row.previousElementSibling) moveOp(key, tier, row.previousElementSibling.dataset.key);
+    else if (i > 0) moveOp(key, TIERS[i - 1], null);
+    else return;
+  } else {
+    const next = row.nextElementSibling;
+    if (next) moveOp(key, tier, next.nextElementSibling ? next.nextElementSibling.dataset.key : null);
+    else if (i < TIERS.length - 1) {
+      const first = lists[currentSide].find(o => o.tier === TIERS[i + 1]);
+      moveOp(key, TIERS[i + 1], first ? first.key : null);
+    } else return;
+  }
+  const again = [...container.querySelectorAll('.op-row')].find(r => r.dataset.key === key);
+  again.querySelector('.drag-handle').focus({ preventScroll: true });
+  again.scrollIntoView({ block: 'nearest' });
+});
+window.addEventListener('keydown', e => { if (e.key === 'Escape') endDrag(false); });
 
-      row.addEventListener('dragend', () => {
-        row.classList.remove('dragging');
-        document.querySelectorAll('.op-row').forEach(r => r.classList.remove('drag-over'));
-        updateRanks();
-      });
-
-      row.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        if (dragSrc && dragSrc !== row) {
-          row.classList.add('drag-over');
-        }
-      });
-
-      row.addEventListener('dragleave', () => row.classList.remove('drag-over'));
-
-      row.addEventListener('drop', (e) => {
-        e.preventDefault();
-        row.classList.remove('drag-over');
-        if (dragSrc && dragSrc !== row) {
-          const srcParent = dragSrc.parentNode;
-          const dstParent = row.parentNode;
-          const rows = [...dstParent.querySelectorAll('.op-row')];
-          const dstIdx = rows.indexOf(row);
-          const srcIdx = [...srcParent.querySelectorAll('.op-row')].indexOf(dragSrc);
-
-          if (srcParent === dstParent) {
-            if (srcIdx < dstIdx) {
-              dstParent.insertBefore(dragSrc, row.nextSibling);
-            } else {
-              dstParent.insertBefore(dragSrc, row);
-            }
-          } else {
-            dstParent.insertBefore(dragSrc, row);
-          }
-          updateRanks();
-        }
-      });
-
-      list.appendChild(row);
-    });
-
-    container.appendChild(section);
+document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+  endDrag(false);
+  currentSide = tab.dataset.side;
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('active', t === tab);
+    t.setAttribute('aria-pressed', t === tab);
   });
+  search.value = '';
+  renderAll();
+}));
 
+document.querySelectorAll('.tier-btn').forEach(btn => btn.addEventListener('click', () => {
+  const tier = btn.dataset.tier;
+  if (activeFilters.has(tier)) {
+    if (activeFilters.size === 1) return; // keep at least one
+    activeFilters.delete(tier);
+  } else activeFilters.add(tier);
+  btn.classList.toggle('active', activeFilters.has(tier));
+  btn.setAttribute('aria-pressed', activeFilters.has(tier));
   filterOps();
-}
+}));
 
-function updateRanks() {
-  let rank = 1;
-  document.querySelectorAll('.op-row:not(.hidden)').forEach(row => {
-    row.querySelector('.rank-num').textContent = rank++;
-  });
-  // Also update hidden ones
-  let allRank = 1;
-  document.querySelectorAll('.op-row').forEach(row => {
-    row.querySelector('.rank-num').textContent = allRank++;
-    // Reset gold/silver/bronze coloring via CSS nth-child won't work after DOM moves
-    // So we do it inline
-    const numEl = row.querySelector('.rank-num');
-    const r = parseInt(numEl.textContent);
-    if (r === 1) numEl.style.color = 'var(--s)';
-    else if (r === 2) numEl.style.color = '#d0d0d0';
-    else if (r === 3) numEl.style.color = '#cd7f32';
-    else numEl.style.color = 'var(--muted)';
-  });
-}
+search.addEventListener('input', filterOps);
+search.addEventListener('keydown', e => { if (e.key === 'Enter') search.blur(); });
+
+$('resetBtn').addEventListener('click', () => {
+  if (!confirm('Reset the ' + currentSide + ' list to the original order?')) return;
+  lists[currentSide] = baseList(currentSide);
+  try {
+    const data = readStore();
+    delete data[currentSide];
+    localStorage.setItem(STORE, JSON.stringify(data));
+  } catch (e) {}
+  lists[currentSide] = TIERS.flatMap(t => lists[currentSide].filter(o => o.tier === t));
+  renderAll();
+});
+
+// tier headers stick right under the controls, whatever height those are
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--controls-h', $('controls').offsetHeight + 'px');
+}).observe($('controls'));
 
 // Init
 renderAll();
